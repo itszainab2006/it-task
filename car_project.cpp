@@ -41,7 +41,15 @@ int main() {
             // TODO: Friend 1 insert Park code here
             cout << "Waiting for Friend 1...\n";
         }
-        else if (choice == 3) {
+        else if (choice == 3) {cout << "Enter slot number to free (1-10): ";
+            cin >> slotNum;
+            if (slotNum >= 1 && slotNum <= 10 && parkingSlots[slotNum-1] == 1) {
+                parkingSlots[slotNum-1] = 0;
+                carPlates[slotNum-1] = "";
+                cout << "Success! Slot is now empty.\n";
+            } else {
+                cout << "Error: Slot is already empty or invalid.\n";
+            }
             // TODO: Friend 2 insert Remove code here
             cout << "Waiting for Friend 2...\n";
         }
